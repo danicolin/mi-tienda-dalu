@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DALU | Tienda Oficial</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="shop-body">
+
+    <div class="top-bar">
+        <p>ENVÍO GRATIS EN PEDIDOS SUPERIORES A $199 🚚 | 15% DTO. APP </p>
+        <div id="countdown">Termina en: <span id="timer">00:00:00</span></div>
+    </div>
+
+    <nav class="shein-nav">
+        <div class="nav-top">
+            <h1 class="logo-nav" onclick="location.href='tienda.html'" style="cursor:pointer">DALU</h1>
+            <div class="search-box">
+                <input type="text" placeholder="Buscar tendencias...">
+                <button>🔍</button>
+            </div>
+            <div class="user-icons">
+                <span>👤</span> 
+                <div class="cart-icon-container" onclick="location.href='carrito.html'" style="cursor:pointer">
+                    <span>🛒</span>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+        <div class="categories-bar">
+            <button class="cat-btn active" onclick="filtrar('todos')">TODO</button>
+            <button class="cat-btn" onclick="filtrar('joyeria')">JOYERÍA</button>
+            <button class="cat-btn" onclick="filtrar('vestidos')">VESTIDOS</button>
+        </div>
+    </nav>
+
+    <main class="shein-grid-container">
+        <div class="shein-grid">
+            
+            <div class="shein-card" data-category="joyeria">
+                <div class="img-container">
+                    <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=400">
+                    <button class="quick-add-btn" onclick="agregarAlCarrito('Collar Perlas', 125)">Añadir al Carrito</button>
+                </div>
+                <div class="info">
+                    <p class="name">Collar de Perlas Elegance</p>
+                    <p class="price">MXN$125.00</p>
+                </div>
+            </div>
+
+            <div class="shein-card" data-category="vestidos">
+                <div class="img-container">
+                    <img src="https://www.bing.com/images/search?view=detailV2&ccid=cIKCPyDa&id=2BC192DBE661DD48536C7C6C53CB557578AA3DAF&thid=OIP.cIKCPyDaGUTmSW9HrjWI7AHaMK&mediaurl=https%3a%2f%2fi.pinimg.com%2foriginals%2f49%2f09%2fb4%2f4909b4b8e0076b053b74b3ac14d24f2b.jpg&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.7082823f20da1944e6496f47ae3588ec%3frik%3drz2qeHVVy1NsfA%26pid%3dImgRaw%26r%3d0&exph=1774&expw=1080&q=vestidos&FORM=IRPRST&ck=14463AD6A9159CF53DC2F715A66829A8&selectedIndex=1&itb=0">
+                    <button class="quick-add-btn" onclick="agregarAlCarrito('Vestido Satinado', 489)">Añadir al Carrito</button>
+                </div>
+                <div class="info">
+                    <p class="name">Vestido Satinado Night</p>
+                    <p class="price">MXN$489.00</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="toast" class="toast">¡Añadido!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

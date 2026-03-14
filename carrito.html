@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito | DALU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .carrito-wrapper { padding: 40px 10%; background: #f4f4f4; min-height: 100vh; }
+        .cart-box { background: white; padding: 25px; border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .item-carrito { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 15px 0; }
+        .total-box { text-align: right; margin-top: 20px; font-size: 20px; font-weight: bold; }
+        .btn-compra { background: black; color: white; border: none; padding: 15px 30px; cursor: pointer; margin-top: 15px; width: 100%; }
+        .back-link { display: inline-block; margin-bottom: 20px; color: #666; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="carrito-wrapper">
+        <a href="tienda.html" class="back-link">← Volver a la tienda</a>
+        <div class="cart-box">
+            <h2>Mi Bolsa de Compras</h2>
+            <div id="contenedor-items">
+                </div>
+            <div class="total-box">
+                Total: <span id="total-precio">MXN$0.00</span>
+            </div>
+            <button class="btn-compra" onclick="checkout()">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <script>
+        function renderCarrito() {
+            const lista = JSON.parse(localStorage.getItem('carrito')) || [];
+            const contenedor = document.getElementById('contenedor-items');
+            const totalTxt = document.getElementById('total-precio');
+            let suma = 0;
+
+            contenedor.innerHTML = lista.length === 0 ? "<p>Tu bolsa está vacía.</p>" : "";
+
+            lista.forEach((item, index) => {
+                suma += item.precio;
+                contenedor.innerHTML += `
+                    <div class="item-carrito">
+                        <div>
+                            <strong>${item.nombre}</strong>
+                            <p style="margin:0; font-size:12px; color:#888;">Cantidad: 1</p>
+                        </div>
+                        <div>
+                            <span>MXN$${item.precio}.00</span>
+                            <button onclick="borrar(${index})" style="margin-left:15px; color:red; background:none; border:none; cursor:pointer;">✕</button>
+                        </div>
+                    </div>
+                `;
+            });
+            totalTxt.innerText = `MXN$${suma}.00`;
+        }
+
+        function borrar(id) {
+            let lista = JSON.parse(localStorage.getItem('carrito')) || [];
+            lista.splice(id, 1);
+            localStorage.setItem('carrito', JSON.stringify(lista));
+            renderCarrito();
+        }
+
+        function checkout() {
+            alert("¡Procesando pedido! Gracias por elegir DALU.");
+            localStorage.removeItem('carrito');
+            location.href = 'tienda.html';
+        }
+
+        window.onload = renderCarrito;
+    </script>
+</body>
+</html>
